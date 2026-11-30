@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2: The RF amplifier | Team 8 Radio Guide</title>
+<meta name="description" content="How Team 8 built, predicted and measured a two-stage RF amplifier and detector for a medium-wave radio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+.eq .katex-display{margin:0;text-align:left}.eq .katex-display>.katex{text-align:left}.eq .katex{font-size:1.15em}
+:root{--bg:#eef2f5;--card:#f9fbfc;--ink:#14202b;--mute:#566574;--line:#cfd8e0;--acc:#00727f;--accbg:#dceef0;--grid:rgba(20,32,43,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d151d;--card:#131e28;--ink:#e6edf2;--mute:#97a6b3;--line:#27384a;--acc:#4fd1e0;--accbg:#12313a;--grid:rgba(230,237,242,.05)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:.6rem}
+h3{font-size:1.3rem;margin-bottom:.3rem}
+p{margin:0 0 1rem;max-width:68ch}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:56px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav b{font-weight:600;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:.92rem;padding:4px 0;border-bottom:2px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--acc)}
+nav span{color:var(--mute);opacity:.5;font-size:.92rem}
+.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid var(--line);padding:64px 0 40px}
+.hero p.lead{font-size:1.2rem;color:var(--mute);margin-top:1.1rem}
+.scope{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.scope canvas{width:100%;height:150px;display:block}
+.dial{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:12px}
+.dial label{font-weight:500}
+.dial input{flex:1 1 240px;accent-color:var(--acc);height:28px}
+.read{font-size:1.05rem}
+.read b{font-size:1.5rem;font-weight:600;color:var(--acc)}
+.band{position:relative;height:6px;border-radius:3px;background:var(--line);margin:22px 0 6px}
+.band i{position:absolute;top:-5px;width:4px;height:16px;border-radius:2px;background:var(--acc);transition:left .08s}
+.band u{position:absolute;top:-3px;width:2px;height:12px;background:var(--mute);text-decoration:none}
+.ends{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mute)}
+.hint{font-size:.9rem;color:var(--mute);margin:.6rem 0 0}
+section{padding:72px 0 8px}
+.sub{color:var(--mute);font-size:1.05rem}
+.eq{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:14px 18px;margin:1.2rem 0;font-family:Newsreader,Georgia,serif;font-size:1.25rem;overflow-x:auto;max-width:100%}
+.eq small{display:block;font:.9rem "Instrument Sans",sans-serif;color:var(--mute);margin-top:4px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;margin:1.4rem 0}
+.chain div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-size:.95rem}
+.chain div+div::before{content:"\2192";color:var(--acc);margin-right:10px}
+.chain small{color:var(--mute)}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:var(--card)}
+figcaption{font-size:.9rem;color:var(--mute);margin-top:8px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin:34px 0}
+.step:nth-of-type(even) figure{order:-1}
+.step .n{font:500 .95rem "Instrument Sans";color:var(--acc);margin-bottom:2px}
+.step figure{max-width:360px;justify-self:center}
+.wide{margin:28px 0}
+.tw{overflow-x:auto;margin:1rem 0 1.6rem;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+caption{text-align:left;padding:12px 14px;font-weight:600;border-bottom:1px solid var(--line)}
+caption span{font-weight:400;color:var(--mute)}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);font-size:.9rem}
+tr:last-child td{border-bottom:0}
+td.e{color:var(--mute)}
+td.p{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.cols article{border-top:2px solid var(--acc);padding-top:12px}
+.cols article p{font-size:.98rem}
+.team{display:flex;flex-wrap:wrap;gap:34px;margin-top:22px}
+.team figure{width:150px;text-align:center}
+.team .ph{position:relative;width:150px;height:150px;border-radius:50%;overflow:hidden;background:var(--accbg);display:grid;place-items:center;font:500 2.4rem Newsreader,serif;color:var(--acc)}
+.team .ph img{position:absolute;inset:0;height:100%;object-fit:cover;border-radius:0;border:0;cursor:default}
+.team figcaption{font-size:1rem;color:var(--ink);margin-top:10px}
+footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:.9rem}
+.lb{position:fixed;inset:0;background:rgba(5,10,15,.88);display:none;place-items:center;z-index:50;padding:24px;cursor:zoom-out}
+.lb.open{display:grid}
+.lb img{max-width:100%;max-height:88vh;border-radius:6px}
+.lb p{color:#cfd8e0;margin:10px auto 0;text-align:center;font-size:.9rem}
+@media (max-width:720px){.step{grid-template-columns:1fr;gap:14px}.step:nth-of-type(even) figure{order:0}section{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.band i{transition:none}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.stats div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg)}
+.stats b{display:block;font-size:1.5rem;font-weight:600;color:var(--acc);line-height:1.2}
+.stats span{font-size:.82rem;color:var(--mute)}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:1rem 0 1.6rem}
+canvas.ch{width:100%;height:230px;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.88rem;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:7px}
+th[scope=row]{color:var(--ink);font-weight:600}
+h3+p{margin-top:.3rem}#measure h3{margin-top:1.8rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<b><a href="index.html" style="color:inherit;text-decoration:none;font-size:1rem">Team 8 radio guide</a></b>
+<a href="#idea">Idea</a><a href="#predict">Prediction</a><a href="#circuit">Circuit</a><a href="#build">Build</a><a href="#measure">Measurements</a><a href="#challenges">Challenges</a>
+<a href="index.html#milestones">All milestones</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>Milestone 2:<br>the RF amplifier</h1>
+<p class="lead">A station reaches the coil as millivolts or less, too weak for a diode to follow. Two transistor stages amplify it first, at the station’s own frequency, before the detector.</p>
+<div class="scope">
+<div class="dial">
+<label for="g">Generator setting at 1 MHz</label>
+<input id="g" type="range" min="0" max="5" value="1" step="1">
+<div class="read"><b id="v0">0.3</b> V</div>
+</div>
+<div class="stats">
+<div><b id="v1">—</b><span>signal at IN (µV)</span></div>
+<div><b id="v2">—</b><span>amplitude at TP2 (mV)</span></div>
+<div><b id="v3">—</b><span>voltage gain</span></div>
+<div><b id="v4">—</b><span>TP3 rise (mV)</span></div>
+</div>
+<p class="hint">Measured values from Table 6. A signal of a fraction of a millivolt becomes a DC level the detector can follow.</p>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<section id="idea">
+<h2>The idea</h2>
+<p>In M1 the detector’s diode needed a few tenths of a volt before it conducted well, while a station arrives at the coil as millivolts or less. The fix is to amplify the station before detecting it. Because the amplifier works at the station’s own frequency, it is called a radio-frequency (RF) amplifier.</p>
+<div class="chain" aria-label="Signal path">
+<div>Link coil <small>6 turns on M1’s coil</small></div><div>IN</div><div>Q1 <small>2N3904</small></div><div>Q2 <small>2N3904</small></div><div>TP2 <small>amplified station</small></div><div>Diode 1N4148</div><div>TP3 <small>DC level</small></div><div>1 µF → OUT <small>sound</small></div>
+</div>
+<p>A link of six turns, wound over M1’s coil, takes the station off the tank. Each stage is a common-emitter amplifier with a 2 kΩ collector resistor. The second stage drives its own detector, built like M1’s. Test point 1 (TP1) is the top of M1’s tank, TP2 is the collector of Q2, and TP3 is the detector’s output.</p>
+</section>
+
+<section id="predict">
+<h2>Prediction</h2>
+<p>Each stage sets its own bias with one 100 kΩ resistor from its collector to its base. Writing Kirchhoff’s voltage law from the supply rail $V_R$ through $R_C$ and $R_F$ to the emitter gives the emitter current and the collector voltage.</p>
+<div class="eq">$$I_E = \frac{V_R - V_{BE}}{R_C + R_F/(\beta+1)} = \frac{3.9 - 0.7}{2\,\text{k}\Omega + 100\,\text{k}\Omega/101} \approx 1.07\ \text{mA}$$<small>With $\beta = 100$, $V_{BE} = 0.7$ V and a rail of 3.9 V. The 1N5819 drops about 0.15 V and the 220 Ω about half a volt.</small></div>
+<div class="eq">$$V_C = V_{BE} + R_F I_B \approx 0.7 + 100\,\text{k}\Omega \times 10.6\ \mu\text{A} \approx 1.76\ \text{V}$$<small>The bias is self-correcting: if $I_C$ grows, $V_C$ falls, and so does the base current through $R_F$.</small></div>
+<p>The gain of one stage alone has a ceiling set by its transconductance. Two joined stages load each other, and $R_F$ feeds part of the output back to the base, so the real gain is lower.</p>
+<div class="eq">$$g_m = \frac{I_C}{V_T} \approx \frac{1.06\ \text{mA}}{25\ \text{mV}} \approx 42\ \text{mS},\qquad |A_v| \le g_m R_C \approx 85\ \text{per stage}$$</div>
+<p>We measure the gain as the amplitude at TP2 over the amplitude at IN. The generator drives IN through a fixed test divider, so IN is about a thousandth of the generator’s voltage.</p>
+<div class="eq">$$A = \frac{V_{TP2}}{V_{IN}},\qquad V_{IN} = V_{gen}\,\frac{10\ \Omega}{10\ \text{k}\Omega + 10\ \Omega} \approx \frac{V_{gen}}{1001}$$</div>
+</section>
+
+<section id="circuit">
+<h2>The circuit</h2>
+<p>This is our Qucs-S model of the board. A 4.35 V source stands for the cells and the 1N5819, which the simulator’s library lacks. The 15 pF at TP2 stands for the scope probe.</p>
+<div class="wide"><figure><img src="images/m2/05-qucs-schematic.png" alt="Qucs-S schematic of the two-stage amplifier and detector" loading="lazy"><figcaption>The amplifier and detector in Qucs-S, with the three test points marked. Click to enlarge.</figcaption></figure></div>
+<div class="tw"><table>
+<caption>Parts for the board <span>everything is in the team’s radio kit</span></caption>
+<tr><th>Part</th><th>Qty</th><th>Role</th></tr>
+<tr><td>2N3904 transistor</td><td>2</td><td>Q1 and Q2, the two amplifier stages</td></tr>
+<tr><td>2 kΩ resistor</td><td>2</td><td>Collector resistor of each stage</td></tr>
+<tr><td>100 kΩ resistor</td><td>2</td><td>Collector-to-base bias and feedback, one per stage</td></tr>
+<tr><td>10 nF capacitor</td><td>2</td><td>Coupling into Q1 and between Q1 and Q2</td></tr>
+<tr><td>1N4148 diode</td><td>1</td><td>Detector diode, TP2 to TP3</td></tr>
+<tr><td>15 kΩ resistor and 3.3 nF capacitor</td><td>1 each</td><td>Detector load, time constant about 50 µs</td></tr>
+<tr><td>1 µF capacitor</td><td>1</td><td>Passes the sound to OUT, blocks the DC</td></tr>
+<tr><td>1N5819 Schottky diode</td><td>1</td><td>Blocks the supply if the cells go in backwards</td></tr>
+<tr><td>220 Ω resistor, 10 µF and 100 nF capacitors</td><td>1 each</td><td>Supply filtering where the rail enters the board</td></tr>
+<tr><td>10 Ω and 10 kΩ resistors</td><td>1 each</td><td>Fixed test divider at IN</td></tr>
+<tr><td>Holder for three AA cells, with cells</td><td>1</td><td>Supply, 4.5 V</td></tr>
+<tr><td>Insulated hook-up wire</td><td>1.5 m</td><td>The six-turn link</td></tr>
+<tr><td>M1’s tank, breadboard and jumper wires</td><td>1</td><td>From M1</td></tr>
+</table></div>
+<p>To measure it we also used a function generator, an oscilloscope with a ×10 probe, a multimeter, and the test loop from LAB2.</p>
+</section>
+
+<section id="build">
+<h2>Build</h2>
+<p class="sub">Three steps. Most of the care goes into the layout.</p>
+
+<div class="step"><div><div class="n">Step 1</div><h3>Lay out the board in a line</h3>
+<p>Put IN at one end, then Q1, then Q2, then the detector and OUT at the other end, with at least ten rows between Q1’s base and Q2’s collector. Neighbouring rows couple through a few picofarads, and a feedback path from the output back to Q1’s base can make the board oscillate. Keep leads short and flat. Run ground along one rail and the supply, after the 1N5819 and the 220 Ω, along the other.</p></div>
+<figure><img src="images/m2/02-board-closeup.jpg" alt="The amplifier board built on a breadboard, with the cell holder above it" loading="lazy"><figcaption>The board on the breadboard, laid out in a line.</figcaption></figure></div>
+
+<div class="step"><div><div class="n">Step 2</div><h3>Check before any power</h3>
+<p>Check every part’s row against the circuit, and use the multimeter’s continuity test to confirm that $V_+$ does not reach ground. A 2N3904 seen from its flat face, leads down, has its emitter, base and collector from left to right. Mark $V_+$ and check the cells’ polarity before you insert them.</p></div>
+<figure><img src="images/m2/01-bench-setup.jpg" alt="Bench with the amplifier board, three AA cells, scope probes and an oscilloscope" loading="lazy"><figcaption>The bench: board, cell holder, probes and the OWON scope.</figcaption></figure></div>
+
+<div class="step"><div><div class="n">Step 3</div><h3>Wind the link</h3>
+<p>Wind six turns of the hook-up wire side by side over the end of M1’s coil that goes to ground, in the same direction as the coil. Twist the link’s two ends together and connect them to IN and ground. The board has its own detector, so M1’s is no longer needed on the tank.</p></div>
+<figure><img src="images/m2/03-tank-with-link.jpg" alt="M1's tank, a PVC pipe with a coil, with the link winding and the tuning capacitor" loading="lazy"><figcaption>M1’s tank with the link winding over its coil.</figcaption></figure></div>
+</section>
+
+<section id="measure">
+<h2>Measurements</h2>
+<p>We powered the board from three AA cells. For the bench tests the generator drives IN through the test divider: 10 kΩ from the generator to IN and 10 Ω from IN to ground. The generator never needs more than 1 V, and the board sees about a thousandth of it.</p>
+
+<h3>Operating point</h3>
+<p>With no signal, we measured the supply current, the rail, the two collector voltages and TP3 at rest.</p>
+<div class="tw"><table id="t4">
+<caption>Table 4. The operating point <span>hand: $\beta = 100$, $V_{BE} = 0.7$ V, rail 3.9 V</span></caption>
+<tr><th></th><th>Supply current (mA)</th><th>Rail (V)</th><th>$V_{C1}$ (V)</th><th>$V_{C2}$, TP2 (V)</th><th>TP3 at rest (V)</th></tr>
+</table></div>
+<p>Qucs-S lands within about 5% of the measured collector voltages (1.34 V and 1.32 V against 1.41 V and 1.38 V) and the supply current (2.48 mA against 2.42 mA). The hand values are higher for $V_C$: our measured collector voltages imply a base current of about 7 µA per stage, which points to a $\beta$ of roughly 170, above the 100 we assumed.</p>
+
+<h3>No oscillation</h3>
+<p>With the generator connected but switched off, TP2 sat on a flat line at its DC level, about 1.38 V, with only the scope’s own noise on it. The in-line layout and the gap between Q1 and Q2 kept the board stable.</p>
+
+<h3>Gain</h3>
+<p>With the generator at 0.3 V, we read TP2’s amplitude at three frequencies: the two ends and the middle of the medium-wave band.</p>
+<div class="tw"><table id="t5">
+<caption>Table 5. Gain from IN to TP2</caption>
+<tr><th></th><th>531 kHz</th><th>1 MHz</th><th>1.6 MHz</th></tr>
+</table></div>
+<div class="chartbox"><canvas id="ch" class="ch" role="img" aria-label="Gain against frequency, Qucs-S and measured"></canvas>
+<div class="key"><span><i style="color:var(--acc);border-top-width:3px"></i>Measured</span><span><i style="color:var(--mute);border-top-style:dashed"></i>Qucs-S</span></div></div>
+<p>The measured gain is 3% to 5% above Qucs-S, as expected: the simulation is for a small signal, and at this level the detector’s diode conducts only near TP2’s peaks, so it takes less of the signal. The gain falls by about a quarter from the bottom of the band to the top.</p>
+
+<h3>The detector</h3>
+<p>At 1 MHz we recorded TP2’s amplitude and how far TP3 rises above its rest, at six generator settings.</p>
+<div class="tw"><table id="t6">
+<caption>Table 6. The detector at 1 MHz</caption>
+<tr><th>Generator (V)</th><th>IN (µV)</th><th>TP2’s amplitude (mV)</th><th>TP3’s rise (mV)</th></tr>
+</table></div>
+<p>The gain stays between about 810 and 836 up to 0.8 V. At 1 V it falls to 785, and TP2’s peaks begin to flatten. Lowering the generator to about 0.8 V made them round again. At small signals TP3 rises much less than TP2’s amplitude, because the diode needs a few tenths of a volt to conduct. The gap narrows as the signal grows: 48 mV against 162 mV at the bottom, 610 mV against 785 mV at the top.</p>
+<p>Compared with M1, the difference is large. In M1, a 0.2 V source gave 226 mV at TP1 and a 36 mV rise at TP3. Here, 0.2 mV at IN gives a 48 mV rise, about a thousand times less input.</p>
+<div class="wide"><figure><img src="images/m2/04-scope-capture.jpg" alt="Oscilloscope showing a waveform at TP3, 1.070 kHz and 193.4 mV" loading="lazy"><figcaption>TP3 on the OWON SDS1102. The scope reads 1.070 kHz and 193.4 mV. We did not record the generator settings for this capture.</figcaption></figure></div>
+
+<h3>On M1’s tank</h3>
+<p>We joined the link to IN, drove LAB2’s test loop from the generator at 0.1 V, tuned the capacitor to 1 MHz, and moved the loop away until TP3 rose by only about 20 mV. In LAB2, M1 alone needed the loop a few centimetres away.</p>
+<div class="tw"><table id="t7">
+<caption>Table 7. M1 and M2 on the test loop <span>generator at 0.1 V</span></caption>
+<tr><th>Tuned to (kHz)</th><th>Loop’s distance for a 20 mV rise (cm)</th><th>Potentiometer’s setting</th></tr>
+</table></div>
+<p>With the amplifier, the loop could be 28 cm away.</p>
+</section>
+
+<section id="challenges">
+<h2>Challenges</h2>
+<p class="sub">What went wrong and how we worked round it.</p>
+<div class="cols">
+<article><h3>A transistor wired backwards</h3><p><b>Problem.</b> The board did not work, and we had to present it again. The emitter and collector of a 2N3904 were swapped, because we took the pinout from a poorly chosen web search.</p><p><b>What we did.</b> We checked the parts one by one with the multimeter until we reached the transistor and found the fault. We searched again using the exact part name, confirmed the pinout, and rewired it. The lab’s rule is easy to keep in mind: from the flat face with leads down, the order is emitter, base, collector.</p></article>
+<article><h3>A potentiometer that is hard to set</h3><p><b>Problem.</b> The potentiometer meant to control the RF gain was difficult to set to one exact resistance, so results were hard to repeat.</p><p><b>What we did.</b> We replaced it with a fixed divider of 10 Ω and 10 kΩ, as advised in the lab. The input ratio is then fixed at about 1/1001 and every measurement can be repeated. The cost is that the gain cannot be turned down. When TP2’s peaks flattened at 1 V, we lowered the generator to about 0.8 V instead.</p></article>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">ELEG103 Analog and Digital Electronics, Fall 2026. Team 8 radio guide. Milestone 2. <a href="m1.html">Back to M1</a> · <a href="index.html">Home</a></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><div><img alt=""><p></p></div></div>
+<script src="data/m2.js"></script>
+<script>
+const $=id=>document.getElementById(id),D=window.DATA_M2||{},T6=D.table6||[],fmt=v=>v==null||v===''?'—':v;
+function hero(){const r=T6[+$('g').value]||[];$('v0').textContent=fmt(r[0]);$('v1').textContent=fmt(r[1]);$('v2').textContent=fmt(r[2]);$('v3').textContent=r[1]&&r[2]?Math.round(r[2]*1000/r[1]):'—';$('v4').textContent=fmt(r[3])}
+$('g').addEventListener('input',hero);hero();
+const row=(c,h)=>'<tr>'+c.map((v,i)=>i==0&&h?`<th scope="row">${v}</th>`:`<td${v===''||v==null?' class="e"':''}>${fmt(v)}</td>`).join('')+'</tr>';
+const blank=n=>Array(n).fill('');
+const T4=D.table4||{},T5=D.table5||{};
+$('t4').insertAdjacentHTML('beforeend',[['Hand',T4.hand],['Qucs-S',T4.qucs],['Measured',T4.meas]].map(([n,a])=>row([n].concat(a||blank(5)),1)).join(''));
+$('t5').insertAdjacentHTML('beforeend',[['Qucs-S',T5.qucs],['Measured',T5.meas]].map(([n,a])=>row([n].concat(a||blank(3)),1)).join(''));
+$('t6').insertAdjacentHTML('beforeend',(T6.length?T6:[blank(4)]).map(r=>row(r)).join(''));
+$('t7').insertAdjacentHTML('beforeend',(D.table7||[blank(3)]).map(r=>row(r)).join(''));
+const cv=$('ch'),x=cv.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+function chart(){const q=T5.qucs||[],m=T5.meas||[];if(!q.length||!m.length)return;
+ const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*r;cv.height=h*r;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);
+ const F=[531,1000,1600],L=46,R=16,T=14,B=30,lo=600,hi=1000,X=f=>L+(f-531)/(1600-531)*(w-L-R),Y=v=>T+(hi-v)/(hi-lo)*(h-T-B);
+ x.font='12px "Instrument Sans",sans-serif';x.fillStyle=css('--mute');x.strokeStyle=css('--line');x.lineWidth=1;
+ [600,700,800,900,1000].forEach(v=>{x.beginPath();x.moveTo(L,Y(v));x.lineTo(w-R,Y(v));x.stroke();x.textAlign='right';x.fillText(v,L-8,Y(v)+4)});
+ x.textAlign='center';F.forEach(f=>x.fillText(f<1000?f+' kHz':f/1000+' MHz',X(f),h-9));
+ [[q,'--mute',[5,4]],[m,'--acc',[]]].forEach(([d,c,dash])=>{x.strokeStyle=css(c);x.fillStyle=css(c);x.lineWidth=2.4;x.setLineDash(dash);x.beginPath();d.forEach((v,i)=>i?x.lineTo(X(F[i]),Y(v)):x.moveTo(X(F[i]),Y(v)));x.stroke();x.setLineDash([]);d.forEach((v,i)=>{x.beginPath();x.arc(X(F[i]),Y(v),4,0,7);x.fill()})});
+}
+chart();addEventListener('resize',chart);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',chart);
+addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})});
+const links=[...document.querySelectorAll('nav a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('section').forEach(s=>spy.observe(s));
+const lb=$('lb'),li=lb.querySelector('img'),lc=lb.querySelector('p');
+document.querySelectorAll('main figure img').forEach(i=>i.addEventListener('click',()=>{li.src=i.src;li.alt=i.alt;lc.textContent=i.alt;lb.classList.add('open')}));
+lb.onclick=()=>lb.classList.remove('open');addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('open'));
+</script>
+</body>
+</html>
