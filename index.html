@@ -42,7 +42,7 @@ document.querySelectorAll('[data-in]').forEach(f=>{const c=f.querySelector('figc
 </script><script>
 // Photos: media/memories/1 to 6 (jpg, jpeg or png)
 const tl=document.getElementById('tl'),zoom=document.getElementById('zoom');
-for(let n=1;n<=5;n++){
+for(let n=1;n<=6;n++){
  tl.insertAdjacentHTML('beforeend',`<li><b>${n}</b><button aria-label="Enlarge memory ${n}"><img src="media/memories/${n}.jpg" alt="Team 8 memory ${n}"></button></li>`);
  const li=tl.lastElementChild,img=li.querySelector('img'),ext=['jpeg','png','JPG'];
  img.onerror=()=>{if(ext.length)img.src=`media/memories/${n}.${ext.shift()}`};
