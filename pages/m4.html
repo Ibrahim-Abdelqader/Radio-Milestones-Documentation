@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M4: The radio is alive | Team 8 Radio Guide</title>
+<meta name="description" content="Team 8’s AM radio plays for the first time: videos, the signal meter and what went wrong.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<style>
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start;margin-top:24px}
+.duo video{max-height:70vh;background:#000}
+.meter{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:1.4rem 0}
+.leds{display:flex;gap:18px;justify-content:center;margin-bottom:14px}
+.leds i{width:34px;height:34px;border-radius:50%;background:var(--line);transition:.15s}
+.leds i.on{background:#ff4d3d;box-shadow:0 0 22px #ff4d3d}
+.meter input{width:100%;accent-color:var(--acc)}
+</style></head><body>
+<nav><div class="wrap"><b><a href="../index.html" style="color:inherit;text-decoration:none">Team 8 radio guide</a></b><a href="#alive">Watch</a><a href="#build">Build</a><a href="#meter">Signal meter</a><a href="#measure">Measurements</a><a href="#challenges">Challenges</a><a href="m1.html">M1</a><a href="m2.html">M2</a><a href="m3.html">M3</a><a href="m4.html" class="on">M4</a></div></nav>
+<header class="hero"><div class="wrap"><h1>Milestone 4:<br>the radio is alive</h1><p class="lead">Coil, amplifiers, detector and speaker, together in one box, playing a real station.</p></div></header>
+<ul class="wrap tldr"><li><b>Result</b>Our radio picked up real AM stations.</li><li><b>The fix that did it</b>One common ground between the two boards.</li><li><b>New in M4</b>A four-LED meter that shows signal strength.</li></ul>
+<main class="wrap">
+<section id="alive"><h2>Hear it for yourself</h2><p class="sub">The first time it played, and the Isha call to prayer received on our own radio.</p><div class="duo"><figure><video controls playsinline preload="metadata" src="../media/m4/first-time-on.mp4" poster="../media/m4/01-radio-in-box.jpg" aria-label="Turning the radio on for the first time"></video><figcaption>Turning the radio on for the first time</figcaption></figure><figure><video controls playsinline preload="metadata" src="../media/m4/isha-adhan.mp4" aria-label="The Isha adhan on our radio"></video><figcaption>The Isha adhan on our radio</figcaption></figure></div></section>
+<section id="build"><h2>Into the box</h2><div class="chain"><div>Tune <small>M1</small></div><div>Amplify <small>M2</small></div><div>Speak <small>M3</small></div><div>Show the signal <small>M4</small></div></div><div class="wide"><figure><img src="../media/m4/01-radio-in-box.jpg" alt="Ferrite-rod coil, tuning capacitor, both boards, speaker and cells in one cardboard box." loading="lazy"><figcaption>Ferrite-rod coil, tuning capacitor, both boards, speaker and cells in one cardboard box.</figcaption></figure></div><div class="duo"><figure><img src="../media/m4/02-soldering.jpg" alt="Soldering the last connections." loading="lazy"><figcaption>Soldering the last connections.</figcaption></figure><figure><img src="../media/m4/03-fitting-the-box.jpg" alt="Preparing the box." loading="lazy"><figcaption>Preparing the box.</figcaption></figure></div></section>
+<section id="meter"><h2>The signal meter</h2><p>More LEDs mean a stronger signal. The detector’s LEVEL is smoothed, its resting value is subtracted and the rise is amplified 11 times (LM358). Four comparators (LM339) then light one LED each as the result passes their threshold.</p>
+<div class="meter"><div class="leds" aria-hidden="true"><i></i><i></i><i></i><i></i></div><label for="lv">Try it: LEVEL rises by <b id="mv">0</b> mV, <b id="n">0</b> of 4 LEDs lit</label><input id="lv" type="range" min="0" max="350" value="0"><p class="hint">A calculation from the circuit’s resistor values with the zero set at rest, not a measurement.</p></div>
+<div class="wide"><figure><img src="../media/m4/04-meter-schematic.png" alt="The signal meter circuit, from the course handout." loading="lazy"><figcaption>The signal meter circuit, from the course handout.</figcaption></figure></div></section>
+<section id="measure"><h2>Measurements</h2>
+<div class="tw"><table id="t4"><caption>Table 4: The meter at rest.</caption><tr><th></th><th>Red LED (V)</th><th>V<sub>Z</sub> lowest (V)</th><th>V<sub>Z</sub> highest (V)</th><th>T<sub>1</sub> (V)</th><th>T<sub>2</sub> (V)</th><th>T<sub>3</sub> (V)</th><th>T<sub>4</sub> (V)</th></tr></table></div>
+<div class="tw"><table id="t5"><caption>Table 5: The rise of LEVEL that lights each LED, from the stand-in.</caption><tr><th></th><th>LED 1 (mV)</th><th>LED 2 (mV)</th><th>LED 3 (mV)</th><th>LED 4 (mV)</th></tr></table></div>
+<div class="tw"><table id="t6"><caption>Table 6: Stations on the meter.</caption><tr><th>Tuning capacitor’s setting</th><th>LEDs lit</th><th>LEVEL (V)</th><th>What you heard</th></tr></table></div>
+<p>The coil’s direction that lights the most LEDs: <b id="dir">—</b></p></section>
+<section id="challenges"><h2>Challenges</h2><div class="cols"><article><h3>A silent-sounding radio</h3><p><b>Problem.</b> The sound was extremely low. It took us about 4 hours to find why.</p><p><b>What we did.</b> Boards 1 and 2 had no common ground. Once we joined their GNDs, the radio worked right away. It was the happiest moment of the project.</p></article><article><h3>Few AM stations</h3><p><b>Problem.</b> Far fewer stations broadcast on AM than on FM.</p><p><b>What we did.</b> On hand-in day we moved between places to catch one station. At home, it picked up several.</p></article><article><h3>Noise</h3><p><b>Problem.</b> Electromagnetic interference from nearby electronic devices made the sound noisy.</p><p><b>What we did.</b> We stayed away from devices, and demonstrated the radio in an open place.</p></article><article><h3>Loose wires</h3><p><b>Problem.</b> Strong movement could pull some wires and solder joints loose.</p><p><b>What we learned.</b> Making the design hold together became a challenge of its own: handle with care.</p></article></div></section>
+<section id="team"><h2>The team behind it</h2><div class="wide"><figure><img src="../media/m4/05-team.jpg" alt="Team 8." loading="lazy"><figcaption>Team 8.</figcaption></figure></div></section>
+</main><footer><div class="wrap">ELEG103 Analog and Digital Electronics, Fall 2026. Team 8 radio guide. Milestone 4. <a href="../index.html">Home</a></div></footer>
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><div><img alt=""><p></p></div></div>
+<script src="../data/m4.js"></script><script>
+const $=id=>document.getElementById(id),D=window.DATA_M4,row=a=>'<tr>'+a.map(v=>`<td>${v===''||v==null?'—':v}</td>`).join('')+'</tr>',add=(i,r)=>$(i).insertAdjacentHTML('beforeend',r.map(row).join(''));
+for(const t of ['t4','t5']){const d=D['table'+t[1]];add(t,[['Hand',...d.hand],['Measured',...d.meas]])}
+add('t6',D.table6);$('dir').textContent=D.direction||'—';
+const leds=[...document.querySelectorAll('.leds i')],need=[10,20,42,81].map(r=>6000*r/149/11);
+$('lv').oninput=e=>{const v=+e.target.value;let n=0;leds.forEach((l,i)=>{const on=v>need[i];l.classList.toggle('on',on);n+=on});$('mv').textContent=v;$('n').textContent=n};
+const vids=[...document.querySelectorAll('video')];vids.forEach(v=>v.onplay=()=>vids.forEach(o=>o!==v&&o.pause()));
+const lb=$('lb');document.querySelectorAll('main figure img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.querySelector('p').textContent=i.alt;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');addEventListener('keydown',e=>e.key==='Escape'&&lb.onclick());
+</script></body></html>
