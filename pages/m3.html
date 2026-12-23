@@ -12,8 +12,9 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/nav.css">
 </head><body>
-<nav><div class="wrap"><b><a href="../index.html" style="color:inherit;text-decoration:none">Team 8 radio guide</a></b><a href="#idea">Idea</a><a href="#circuit">Circuit</a><a href="#build">Build</a><a href="#measure">Measurements</a><a href="#challenges">Challenges</a><a href="m1.html">M1</a><a href="m2.html">M2</a><a href="m3.html">M3</a><a href="m4.html">M4</a><a href="../index.html#team">Team</a></div></nav>
+<nav class="sitenav" data-page="m3"></nav><script src="../assets/nav.js"></script>
 <header class="hero"><div class="wrap"><h1>Milestone 3:<br>the radio speaks</h1><p class="lead">The detector’s sound is too weak to drive a speaker. We add an audio amplifier and move the radio from breadboard to solder.</p></div></header>
 <ul class="wrap tldr"><li><b>Goal</b>Drive an 8 Ω speaker from the detector’s output.</li><li><b>Circuit</b>An LM386 set to a gain of 200, on four AA cells.</li><li><b>Boards</b>Two soldered boards, joined by OUT and GND.</li></ul>
 <main class="wrap"><section id="idea"><h2>The idea</h2><p>The detector gives at most a few hundred millivolts from a resistance of kilohms. A speaker needs current through only a few ohms. The LM386 sits between them.</p><div class="chain"><div>Coil and capacitor <small>M1</small></div><div>RF gain and detector <small>board 1′</small></div><div>LM386 <small>audio board</small></div><div>Speaker</div></div></section>

@@ -1,0 +1,16 @@
+html{scroll-padding-top:112px}
+nav.sitenav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.sitenav .bar,.sitenav .sec{max-width:980px;margin:0 auto;padding:0 22px;display:flex;align-items:center;white-space:nowrap}
+.sitenav .bar{height:60px;justify-content:space-between;gap:12px}
+.sitenav a{text-decoration:none;color:var(--mute);border:0;font-size:.92rem;transition:color .2s,background .2s}
+.sitenav a:hover{color:var(--ink)}
+.sitenav .brand{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}
+.sitenav .brand svg{width:28px;height:20px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round}
+.sitenav .pages{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.sitenav .pages a{padding:3px 13px;border-radius:99px}
+.sitenav .pages a[aria-current]{background:var(--acc);color:var(--bg);font-weight:600}
+.sitenav .sec{height:40px;gap:24px;overflow-x:auto;scrollbar-width:none}
+.sitenav .sec a{line-height:36px;border-bottom:2px solid transparent}
+.sitenav .sec a.on{color:var(--ink);border-color:var(--acc)}
+.sitenav .prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--acc)}
+@media(max-width:600px){.sitenav .bar,.sitenav .sec{padding:0 14px}.sitenav .brand span,.sitenav .home{display:none}.sitenav .pages a{padding:3px 11px}}

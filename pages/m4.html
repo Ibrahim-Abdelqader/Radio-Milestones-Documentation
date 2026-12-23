@@ -12,6 +12,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/nav.css">
 </head><body>
 <style>
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:start;margin-top:24px}
@@ -19,18 +20,21 @@
 .meter{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:1.4rem 0}
 .leds{display:flex;gap:18px;justify-content:center;margin-bottom:14px}
 .leds i{width:34px;height:34px;border-radius:50%;background:var(--line);transition:.15s}
-.leds i.on{background:#ff4d3d;box-shadow:0 0 22px #ff4d3d}
+.leds i.on{background:var(--c);box-shadow:0 0 22px var(--c)}
 .meter input{width:100%;accent-color:var(--acc)}
 </style></head><body>
-<nav><div class="wrap"><b><a href="../index.html" style="color:inherit;text-decoration:none">Team 8 radio guide</a></b><a href="#alive">Watch</a><a href="#build">Build</a><a href="#meter">Signal meter</a><a href="#measure">Measurements</a><a href="#challenges">Challenges</a><a href="m1.html">M1</a><a href="m2.html">M2</a><a href="m3.html">M3</a><a href="m4.html" class="on">M4</a></div></nav>
+<nav class="sitenav" data-page="m4"></nav><script src="../assets/nav.js"></script>
 <header class="hero"><div class="wrap"><h1>Milestone 4:<br>the radio is alive</h1><p class="lead">Coil, amplifiers, detector and speaker, together in one box, playing a real station.</p></div></header>
 <ul class="wrap tldr"><li><b>Result</b>Our radio picked up real AM stations.</li><li><b>The fix that did it</b>One common ground between the two boards.</li><li><b>New in M4</b>A four-LED meter that shows signal strength.</li></ul>
 <main class="wrap">
 <section id="alive"><h2>Hear it for yourself</h2><p class="sub">The first time it played, and the Isha call to prayer received on our own radio.</p><div class="duo"><figure><video controls playsinline preload="metadata" src="../media/m4/first-time-on.mp4" poster="../media/m4/01-radio-in-box.jpg" aria-label="Turning the radio on for the first time"></video><figcaption>Turning the radio on for the first time</figcaption></figure><figure><video controls playsinline preload="metadata" src="../media/m4/isha-adhan.mp4" aria-label="The Isha adhan on our radio"></video><figcaption>The Isha adhan on our radio</figcaption></figure></div></section>
 <section id="build"><h2>Into the box</h2><div class="chain"><div>Tune <small>M1</small></div><div>Amplify <small>M2</small></div><div>Speak <small>M3</small></div><div>Show the signal <small>M4</small></div></div><div class="wide"><figure><img src="../media/m4/01-radio-in-box.jpg" alt="Ferrite-rod coil, tuning capacitor, both boards, speaker and cells in one cardboard box." loading="lazy"><figcaption>Ferrite-rod coil, tuning capacitor, both boards, speaker and cells in one cardboard box.</figcaption></figure></div><div class="duo"><figure><img src="../media/m4/02-soldering.jpg" alt="Soldering the last connections." loading="lazy"><figcaption>Soldering the last connections.</figcaption></figure><figure><img src="../media/m4/03-fitting-the-box.jpg" alt="Preparing the box." loading="lazy"><figcaption>Preparing the box.</figcaption></figure></div></section>
-<section id="meter"><h2>The signal meter</h2><p>More LEDs mean a stronger signal. The detector’s LEVEL is smoothed, its resting value is subtracted and the rise is amplified 11 times (LM358). Four comparators (LM339) then light one LED each as the result passes their threshold.</p>
-<div class="meter"><div class="leds" aria-hidden="true"><i></i><i></i><i></i><i></i></div><label for="lv">Try it: LEVEL rises by <b id="mv">0</b> mV, <b id="n">0</b> of 4 LEDs lit</label><input id="lv" type="range" min="0" max="350" value="0"><p class="hint">A calculation from the circuit’s resistor values with the zero set at rest, not a measurement.</p></div>
-<div class="wide"><figure><img src="../media/m4/04-meter-schematic.png" alt="The signal meter circuit, from the course handout." loading="lazy"><figcaption>The signal meter circuit, from the course handout.</figcaption></figure></div></section>
+<section id="meter"><h2>The signal meter</h2><p>Tune into a station and the LEDs climb: red, yellow, blue, then green. A weak station lifts the detector’s LEVEL by tens of millivolts, a strong one by hundreds.</p>
+<div class="chain"><div>LEVEL <small>about 1.06 V with no station</small></div><div>Smooth <small>100 kΩ, 1 µF</small></div><div>Subtract zero, gain 11 <small>LM358</small></div><div>Compare <small>LM339</small></div><div>4 LEDs</div></div>
+<div class="eq">v<sub>M</sub> = 11 × LEVEL − 10 × V<sub>Z</sub><small>The 0.1 s smoothing stops the sound from flickering the LEDs. V<sub>Z</sub> comes from a red LED’s voltage drop, which stays steady as the cells age. That LED is also the power light.</small></div>
+<p>A ladder of five resistors sets four thresholds, each about twice the one below. When v<sub>M</sub> passes one, that comparator pulls its output low and lights its LED through 1 kΩ.</p>
+<div class="meter"><div class="leds" aria-hidden="true"><i style="--c:#ff4d3d"></i><i style="--c:#ffc933"></i><i style="--c:#3b8cff"></i><i style="--c:#2fcf6b"></i></div><label for="lv">Try it: LEVEL rises by <b id="mv">0</b> mV, <b id="n">0</b> of 4 LEDs lit</label><input id="lv" type="range" min="0" max="320" value="0"><p class="hint">A calculation from the circuit’s resistor values with v<sub>M</sub> at 0.2 V at rest, as in the bench test; not a measurement. In the radio, we set the zero so the first LED is just off.</p></div>
+<div class="wide"><figure><img src="../media/m4/04-meter-schematic.png" alt="The signal meter circuit, from the course handout." loading="lazy"><figcaption>The signal meter circuit, from the course handout.</figcaption></figure></div><h3>Build the meter yourself</h3><p>Parts: a dot board, LM358, LM339, sockets, a header, two 0.1 µF capacitors, a zero potentiometer, four LEDs, the red reference LED and the resistors in the circuit.</p><ol><li>Solder the header at one edge, then the sockets (not the chips), then the parts, with 0.1 µF across each socket’s supply pins.</li><li>LM339 outputs for LEDs 1 to 4 are pins 2, 1, 14 and 13. V+ is pin 3 and GND pin 12. Each LED’s flat edge faces its output.</li><li>Link the audio board’s header V+ to its cells’ red lead.</li><li>Check that V+ does not reach GND, then insert the chips, notch to pin 1.</li></ol><h3>Wire it to the radio</h3><p>The meter takes LEVEL and GND from board 1′, and V+ from the audio board. Leave its IN and OUT unconnected. Never join board 1′’s V+ to it: that would tie three cells to four.</p><h3>Test it</h3><p>On 6 V, feed LEVEL from 39 kΩ, a 10 kΩ potentiometer and 10 kΩ in series to GND. Set it to your resting LEVEL, set the zero so that LM358 pin 7 reads 0.2 V, then raise it slowly and note where each LED lights.</p></section>
 <section id="measure"><h2>Measurements</h2>
 <div class="tw"><table id="t4"><caption>Table 4: The meter at rest.</caption><tr><th></th><th>Red LED (V)</th><th>V<sub>Z</sub> lowest (V)</th><th>V<sub>Z</sub> highest (V)</th><th>T<sub>1</sub> (V)</th><th>T<sub>2</sub> (V)</th><th>T<sub>3</sub> (V)</th><th>T<sub>4</sub> (V)</th></tr></table></div>
 <div class="tw"><table id="t5"><caption>Table 5: The rise of LEVEL that lights each LED, from the stand-in.</caption><tr><th></th><th>LED 1 (mV)</th><th>LED 2 (mV)</th><th>LED 3 (mV)</th><th>LED 4 (mV)</th></tr></table></div>
@@ -44,7 +48,7 @@
 const $=id=>document.getElementById(id),D=window.DATA_M4,row=a=>'<tr>'+a.map(v=>`<td>${v===''||v==null?'—':v}</td>`).join('')+'</tr>',add=(i,r)=>$(i).insertAdjacentHTML('beforeend',r.map(row).join(''));
 for(const t of ['t4','t5']){const d=D['table'+t[1]];add(t,[['Hand',...d.hand],['Measured',...d.meas]])}
 add('t6',D.table6);$('dir').textContent=D.direction||'—';
-const leds=[...document.querySelectorAll('.leds i')],need=[10,20,42,81].map(r=>6000*r/149/11);
+const leds=[...document.querySelectorAll('.leds i')],need=[10,20,42,81].map(r=>(6000*r/149-200)/11);
 $('lv').oninput=e=>{const v=+e.target.value;let n=0;leds.forEach((l,i)=>{const on=v>need[i];l.classList.toggle('on',on);n+=on});$('mv').textContent=v;$('n').textContent=n};
 const vids=[...document.querySelectorAll('video')];vids.forEach(v=>v.onplay=()=>vids.forEach(o=>o!==v&&o.pause()));
 const lb=$('lb');document.querySelectorAll('main figure img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.querySelector('p').textContent=i.alt;lb.classList.add('open')});

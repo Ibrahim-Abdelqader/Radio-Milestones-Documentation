@@ -87,13 +87,10 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 @media (max-width:720px){.step{grid-template-columns:1fr;gap:14px}.step:nth-of-type(even) figure{order:0}section{padding-top:56px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.band i{transition:none}}
 </style>
+<link rel="stylesheet" href="../assets/nav.css">
 </head>
 <body>
-<nav><div class="wrap">
-<b><a href="../index.html" style="color:inherit;text-decoration:none;font-size:1rem">Team 8 radio guide</a></b>
-<a href="#idea">Idea</a><a href="#predict">Prediction</a><a href="#build">Build</a><a href="#measure">Measurements</a><a href="#challenges">Challenges</a>
-<a href="m1.html">M1</a><a href="m2.html">M2</a><a href="m3.html">M3</a><a href="m4.html">M4</a><a href="../index.html#milestones">All milestones</a>
-</div></nav>
+<nav class="sitenav" data-page="m1"></nav><script src="../assets/nav.js"></script>
 
 <header class="hero"><div class="wrap">
 <h1>Milestone 1:<br>the tuner and the detector</h1>
@@ -216,10 +213,7 @@ $('c').addEventListener('input',upd);addEventListener('resize',draw);upd();
 const D=window.DATA||{},cell=v=>`<td${v===''||v==null?' class="e"':''}>${v===''||v==null?'—':v}</td>`;
 $('t5').rows[1].innerHTML=(D.table5||[]).concat(['','','','','','']).slice(0,6).map(cell).join('');
 $('t6').insertAdjacentHTML('beforeend',[0,1,2,3,4,5].map(i=>{const r=(D.table6||[])[i]||[];return`<tr><td>${[0.05,0.1,0.2,0.3,0.5,1][i]}</td>${cell(r[0])}${cell(r[1])}</tr>`}).join(''));
-// scroll spy
-const links=[...document.querySelectorAll('nav a')];
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
-document.querySelectorAll('section').forEach(s=>spy.observe(s));
+
 // math
 addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})});
 // lightbox
