@@ -90,9 +90,9 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 </head>
 <body>
 <nav><div class="wrap">
-<b><a href="index.html" style="color:inherit;text-decoration:none;font-size:1rem">Team 8 radio guide</a></b>
+<b><a href="../index.html" style="color:inherit;text-decoration:none;font-size:1rem">Team 8 radio guide</a></b>
 <a href="#idea">Idea</a><a href="#predict">Prediction</a><a href="#build">Build</a><a href="#measure">Measurements</a><a href="#challenges">Challenges</a><a href="#team">Team</a>
-<a href="index.html#milestones">All milestones</a>
+<a href="../index.html#milestones">All milestones</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -141,19 +141,19 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 
 <div class="step"><div><div class="n">Step 1</div><h3>Wind the coil</h3>
 <p>We wound 75 turns of 0.3 mm enamelled copper wire side by side on the 50 mm PVC pipe, with no gaps or crossings, and fixed both ends. We scraped 1 cm of enamel off each end until the copper shone, so it would make contact.</p></div>
-<figure><img src="images/m1/06-main-coil.jpg" alt="Copper coil of 75 turns wound on a grey PVC pipe" loading="lazy"><figcaption>The 75-turn coil on the 50 mm pipe.</figcaption></figure></div>
+<figure><img src="../media/m1/06-main-coil.jpg" alt="Copper coil of 75 turns wound on a grey PVC pipe" loading="lazy"><figcaption>The 75-turn coil on the 50 mm pipe.</figcaption></figure></div>
 
 <div class="step"><div><div class="n">Step 2</div><h3>Add the test loop</h3>
 <p>A second winding of 5 turns sits beside the main coil. The function generator drives it, so the signal enters the tank through the magnetic field.</p></div>
-<figure><img src="images/m1/02-coils-test-loop.jpg" alt="PVC pipe with the 5-turn test loop above the main coil" loading="lazy"><figcaption>The 5-turn test loop (top) and the main coil (below).</figcaption></figure></div>
+<figure><img src="../media/m1/02-coils-test-loop.jpg" alt="PVC pipe with the 5-turn test loop above the main coil" loading="lazy"><figcaption>The 5-turn test loop (top) and the main coil (below).</figcaption></figure></div>
 
 <div class="step"><div><div class="n">Step 3</div><h3>Connect the tuning capacitor</h3>
 <p>The variable capacitor (20 pF to 280 pF) is fixed to the pipe and joined across the coil. Together they form the tank circuit.</p></div>
-<figure><img src="images/m1/03-tuning-capacitor.jpg" alt="Small variable tuning capacitor with four legs" loading="lazy"><figcaption>The variable tuning capacitor.</figcaption></figure></div>
+<figure><img src="../media/m1/03-tuning-capacitor.jpg" alt="Small variable tuning capacitor with four legs" loading="lazy"><figcaption>The variable tuning capacitor.</figcaption></figure></div>
 
 <div class="step"><div><div class="n">Step 4</div><h3>Wire the detector</h3>
 <p>On the breadboard, the 1N60P diode goes from TP1 to TP3 with its band towards TP3. The 15 kΩ resistor and the 3.3 nF capacitor sit side by side from TP3 to ground.</p></div>
-<figure><img src="images/m1/04-detector-breadboard.jpg" alt="Breadboard with a diode, a resistor and a capacitor" loading="lazy"><figcaption>The detector on the breadboard.</figcaption></figure></div>
+<figure><img src="../media/m1/04-detector-breadboard.jpg" alt="Breadboard with a diode, a resistor and a capacitor" loading="lazy"><figcaption>The detector on the breadboard.</figcaption></figure></div>
 </section>
 
 <section id="measure">
@@ -164,8 +164,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 <li><b>Bandwidth.</b> At $f_0$ we find the frequencies below and above it where the amplitude falls to 0.7 of the peak. The quality factor is $Q = \dfrac{f_0}{f_{\text{high}} - f_{\text{low}}}$.</li>
 <li><b>Detector.</b> At $f_0$ we record TP1’s peak and TP3’s DC for six source amplitudes.</li>
 </ol>
-<div class="wide"><figure><img src="images/m1/01-bench-setup.jpg" alt="Bench with two oscilloscopes, a function generator, the coil and a breadboard" loading="lazy"><figcaption>The bench: function generator, oscilloscopes, the coil with its test loop, and the detector breadboard.</figcaption></figure></div>
-<div class="wide"><figure><img src="images/m1/05-tp1-scope.jpg" alt="Oscilloscope screen showing a sine wave near 667 kHz" loading="lazy"><figcaption>TP1 on the OWON SDS1102. The scope reads about 667.6 kHz and 742.2 mV peak to peak.</figcaption></figure></div>
+<div class="wide"><figure><img src="../media/m1/01-bench-setup.jpg" alt="Bench with two oscilloscopes, a function generator, the coil and a breadboard" loading="lazy"><figcaption>The bench: function generator, oscilloscopes, the coil with its test loop, and the detector breadboard.</figcaption></figure></div>
+<div class="wide"><figure><img src="../media/m1/05-tp1-scope.jpg" alt="Oscilloscope screen showing a sine wave near 667 kHz" loading="lazy"><figcaption>TP1 on the OWON SDS1102. The scope reads about 667.6 kHz and 742.2 mV peak to peak.</figcaption></figure></div>
 
 <div class="tw"><table id="t5">
 <caption>Table 5. The tank at TP1</caption>
@@ -192,9 +192,9 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 <section id="team">
 <h2>Team 8</h2>
 <div class="team">
-<figure><div class="ph">I<img src="images/team/team-ibrahim.jpg" alt="Ibrahim Abdelqader Mabrouk" onerror="this.remove()"></div><figcaption>Ibrahim Abdelqader Mabrouk</figcaption></figure>
-<figure><div class="ph">A<img src="images/team/team-ahmed.jpg" alt="Ahmed Mahmoud Adel" onerror="this.remove()"></div><figcaption>Ahmed Mahmoud Adel</figcaption></figure>
-<figure><div class="ph">S<img src="images/team/team-soliman.jpeg" alt="Sulaiman Al-Fawzan" onerror="this.remove()"></div><figcaption>Sulaiman Al-Fawzan</figcaption></figure>
+<figure><div class="ph">I<img src="../media/team/team-ibrahim.jpg" alt="Ibrahim Abdelqader Mabrouk" onerror="this.remove()"></div><figcaption>Ibrahim Abdelqader Mabrouk</figcaption></figure>
+<figure><div class="ph">A<img src="../media/team/team-ahmed.jpg" alt="Ahmed Mahmoud Adel" onerror="this.remove()"></div><figcaption>Ahmed Mahmoud Adel</figcaption></figure>
+<figure><div class="ph">S<img src="../media/team/team-soliman.jpeg" alt="Sulaiman Al-Fawzan" onerror="this.remove()"></div><figcaption>Sulaiman Al-Fawzan</figcaption></figure>
 </div>
 </section>
 </main>
@@ -202,7 +202,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 <footer><div class="wrap">ELEG103 Analog and Digital Electronics, Fall 2026. Team 8 radio guide. Milestone 1.</div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><div><img alt=""><p></p></div></div>
-<script src="data/m1.js"></script>
+<script src="../data/m1.js"></script>
 <script>
 const L=291.45e-6,$=id=>document.getElementById(id);
 const fOf=c=>1/(2*Math.PI*Math.sqrt(L*c*1e-12))/1e3;

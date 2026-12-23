@@ -100,9 +100,9 @@ h3+p{margin-top:.3rem}#measure h3{margin-top:1.8rem}
 </head>
 <body>
 <nav><div class="wrap">
-<b><a href="index.html" style="color:inherit;text-decoration:none;font-size:1rem">Team 8 radio guide</a></b>
+<b><a href="../index.html" style="color:inherit;text-decoration:none;font-size:1rem">Team 8 radio guide</a></b>
 <a href="#idea">Idea</a><a href="#predict">Prediction</a><a href="#circuit">Circuit</a><a href="#build">Build</a><a href="#measure">Measurements</a><a href="#challenges">Challenges</a>
-<a href="index.html#milestones">All milestones</a>
+<a href="../index.html#milestones">All milestones</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -149,7 +149,7 @@ h3+p{margin-top:.3rem}#measure h3{margin-top:1.8rem}
 <section id="circuit">
 <h2>The circuit</h2>
 <p>This is our Qucs-S model of the board. A 4.35 V source stands for the cells and the 1N5819, which the simulator’s library lacks. The 15 pF at TP2 stands for the scope probe.</p>
-<div class="wide"><figure><img src="images/m2/05-qucs-schematic.png" alt="Qucs-S schematic of the two-stage amplifier and detector" loading="lazy"><figcaption>The amplifier and detector in Qucs-S, with the three test points marked. Click to enlarge.</figcaption></figure></div>
+<div class="wide"><figure><img src="../media/m2/05-qucs-schematic.png" alt="Qucs-S schematic of the two-stage amplifier and detector" loading="lazy"><figcaption>The amplifier and detector in Qucs-S, with the three test points marked. Click to enlarge.</figcaption></figure></div>
 <div class="tw"><table>
 <caption>Parts for the board <span>everything is in the team’s radio kit</span></caption>
 <tr><th>Part</th><th>Qty</th><th>Role</th></tr>
@@ -176,15 +176,15 @@ h3+p{margin-top:.3rem}#measure h3{margin-top:1.8rem}
 
 <div class="step"><div><div class="n">Step 1</div><h3>Lay out the board in a line</h3>
 <p>Put IN at one end, then Q1, then Q2, then the detector and OUT at the other end, with at least ten rows between Q1’s base and Q2’s collector. Neighbouring rows couple through a few picofarads, and a feedback path from the output back to Q1’s base can make the board oscillate. Keep leads short and flat. Run ground along one rail and the supply, after the 1N5819 and the 220 Ω, along the other.</p></div>
-<figure><img src="images/m2/02-board-closeup.jpg" alt="The amplifier board built on a breadboard, with the cell holder above it" loading="lazy"><figcaption>The board on the breadboard, laid out in a line.</figcaption></figure></div>
+<figure><img src="../media/m2/02-board-closeup.jpg" alt="The amplifier board built on a breadboard, with the cell holder above it" loading="lazy"><figcaption>The board on the breadboard, laid out in a line.</figcaption></figure></div>
 
 <div class="step"><div><div class="n">Step 2</div><h3>Check before any power</h3>
 <p>Check every part’s row against the circuit, and use the multimeter’s continuity test to confirm that $V_+$ does not reach ground. A 2N3904 seen from its flat face, leads down, has its emitter, base and collector from left to right. Mark $V_+$ and check the cells’ polarity before you insert them.</p></div>
-<figure><img src="images/m2/01-bench-setup.jpg" alt="Bench with the amplifier board, three AA cells, scope probes and an oscilloscope" loading="lazy"><figcaption>The bench: board, cell holder, probes and the OWON scope.</figcaption></figure></div>
+<figure><img src="../media/m2/01-bench-setup.jpg" alt="Bench with the amplifier board, three AA cells, scope probes and an oscilloscope" loading="lazy"><figcaption>The bench: board, cell holder, probes and the OWON scope.</figcaption></figure></div>
 
 <div class="step"><div><div class="n">Step 3</div><h3>Wind the link</h3>
 <p>Wind six turns of the hook-up wire side by side over the end of M1’s coil that goes to ground, in the same direction as the coil. Twist the link’s two ends together and connect them to IN and ground. The board has its own detector, so M1’s is no longer needed on the tank.</p></div>
-<figure><img src="images/m2/03-tank-with-link.jpg" alt="M1's tank, a PVC pipe with a coil, with the link winding and the tuning capacitor" loading="lazy"><figcaption>M1’s tank with the link winding over its coil.</figcaption></figure></div>
+<figure><img src="../media/m2/03-tank-with-link.jpg" alt="M1's tank, a PVC pipe with a coil, with the link winding and the tuning capacitor" loading="lazy"><figcaption>M1’s tank with the link winding over its coil.</figcaption></figure></div>
 </section>
 
 <section id="measure">
@@ -220,7 +220,7 @@ h3+p{margin-top:.3rem}#measure h3{margin-top:1.8rem}
 </table></div>
 <p>The gain stays between about 810 and 836 up to 0.8 V. At 1 V it falls to 785, and TP2’s peaks begin to flatten. Lowering the generator to about 0.8 V made them round again. At small signals TP3 rises much less than TP2’s amplitude, because the diode needs a few tenths of a volt to conduct. The gap narrows as the signal grows: 48 mV against 162 mV at the bottom, 610 mV against 785 mV at the top.</p>
 <p>Compared with M1, the difference is large. In M1, a 0.2 V source gave 226 mV at TP1 and a 36 mV rise at TP3. Here, 0.2 mV at IN gives a 48 mV rise, about a thousand times less input.</p>
-<div class="wide" style="max-width:520px"><figure><img src="images/m2/04-scope-capture.jpg" alt="Oscilloscope showing a waveform at TP3, 1.070 kHz and 193.4 mV" loading="lazy"><figcaption>TP3 on the OWON SDS1102. The scope reads 1.070 kHz and 193.4 mV. We did not record the generator settings for this capture.</figcaption></figure></div>
+<div class="wide" style="max-width:520px"><figure><img src="../media/m2/04-scope-capture.jpg" alt="Oscilloscope showing a waveform at TP3, 1.070 kHz and 193.4 mV" loading="lazy"><figcaption>TP3 on the OWON SDS1102. The scope reads 1.070 kHz and 193.4 mV. We did not record the generator settings for this capture.</figcaption></figure></div>
 
 <h3>On M1’s tank</h3>
 <p>We joined the link to IN, drove LAB2’s test loop from the generator at 0.1 V, tuned the capacitor to 1 MHz, and moved the loop away until TP3 rose by only about 20 mV. In LAB2, M1 alone needed the loop a few centimetres away.</p>
@@ -241,10 +241,10 @@ h3+p{margin-top:.3rem}#measure h3{margin-top:1.8rem}
 </section>
 </main>
 
-<footer><div class="wrap">ELEG103 Analog and Digital Electronics, Fall 2026. Team 8 radio guide. Milestone 2. <a href="m1.html">Back to M1</a> · <a href="index.html">Home</a></div></footer>
+<footer><div class="wrap">ELEG103 Analog and Digital Electronics, Fall 2026. Team 8 radio guide. Milestone 2. <a href="m1.html">Back to M1</a> · <a href="../index.html">Home</a></div></footer>
 
 <div class="lb" id="lb" role="dialog" aria-label="Enlarged image"><div><img alt=""><p></p></div></div>
-<script src="data/m2.js"></script>
+<script src="../data/m2.js"></script>
 <script>
 const $=id=>document.getElementById(id),D=window.DATA_M2||{},T6=D.table6||[],fmt=v=>v==null||v===''?'—':v;
 function hero(){const r=T6[+$('g').value]||[];$('v0').textContent=fmt(r[0]);$('v1').textContent=fmt(r[1]);$('v2').textContent=fmt(r[2]);$('v3').textContent=r[1]&&r[2]?Math.round(r[2]*1000/r[1]):'—';$('v4').textContent=fmt(r[3])}

@@ -1,158 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team 8 Radio Guide</title>
-<meta name="description" content="Team 8 documents how it builds a medium-wave AM radio, one milestone at a time: what we predicted, built, measured and learned.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>We built an AM radio from scratch | Team 8</title><meta name="description" content="Team 8 builds a medium-wave AM radio from a hand-wound coil to a speaker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef2f5;--card:#f9fbfc;--ink:#14202b;--mute:#566574;--line:#cfd8e0;--acc:#00727f;--accbg:#dceef0;--grid:rgba(20,32,43,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#0d151d;--card:#131e28;--ink:#e6edf2;--mute:#97a6b3;--line:#27384a;--acc:#4fd1e0;--accbg:#12313a;--grid:rgba(230,237,242,.05)}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Instrument Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;line-height:1.12;margin:0}
-h1{font-size:clamp(2.5rem,6.4vw,4.6rem);letter-spacing:-.02em;max-width:15ch}
-h1 em{color:var(--acc);font-style:italic}
-h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin-bottom:.5rem}
-h3{font-size:1.45rem;margin-bottom:.4rem}
-p{margin:0 0 1rem;max-width:62ch}
-a{color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:56px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
-nav b{font-weight:600;margin-right:auto}
-nav a{color:var(--mute);text-decoration:none;font-size:.92rem;padding:4px 0;border-bottom:2px solid transparent}
-nav a:hover,nav a.on{color:var(--ink);border-color:var(--acc)}
-.hero{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;border-bottom:1px solid var(--line);padding:72px 0 44px}
-.lead{font-size:1.2rem;color:var(--mute);margin-top:1.2rem}
-.scope{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px}
-.scope canvas{width:100%;height:170px;display:block}
-.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.88rem;color:var(--mute);margin-top:8px}
-.key i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:7px}
-section{padding:72px 0 8px}
-.sub{color:var(--mute);font-size:1.05rem}
-.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:26px 0 8px}
-.blk{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:128px;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;line-height:1.3}
-.blk small{color:var(--mute);font-size:.82rem}
-.blk.act{border-color:var(--acc);animation:lit 6s infinite}
-.blk.act b{color:var(--acc);font-weight:600;font-size:.82rem}
-.blk.act:hover{background:var(--accbg)}
-.blk.later{border-style:dashed;color:var(--mute);background:transparent}
-.arr{align-self:center;color:var(--acc)}
-.chain a:nth-of-type(1){animation-delay:0s}.chain a:nth-of-type(2){animation-delay:1.5s}.chain a:nth-of-type(3){animation-delay:3s}
-@keyframes lit{0%,28%,100%{box-shadow:none}10%{box-shadow:0 0 0 4px var(--accbg)}}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 10px 28px -14px var(--acc)}
-.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.id{font:500 2.4rem Newsreader,serif;color:var(--acc);line-height:1}
-.chip{font-size:.8rem;padding:3px 10px;border-radius:99px;background:var(--accbg);color:var(--acc);font-weight:500}
-.chip.g{background:transparent;border:1px solid var(--line);color:var(--mute)}
-.card p{font-size:.98rem;color:var(--mute)}
-.card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:auto 0 14px;font-size:.95rem;font-variant-numeric:tabular-nums}
-.card dt{color:var(--mute)}.card dd{margin:0;font-weight:600}
-.go{margin-top:auto;font-weight:500;color:var(--acc)}
-.card.off{border-style:dashed;background:transparent}
-.card.off .id{color:var(--mute)}
-.team{display:flex;flex-wrap:wrap;gap:36px;margin-top:22px}
-.team figure{margin:0;width:150px;text-align:center}
-.ph{position:relative;width:150px;height:150px;border-radius:50%;overflow:hidden;background:var(--accbg);display:grid;place-items:center;font:500 2.4rem Newsreader,serif;color:var(--acc)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.team figcaption{margin-top:10px}
-footer{margin-top:80px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:.9rem}
-@media (max-width:620px){.arr{display:none}.blk{flex:1 1 40%}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blk.act{animation:none}.card{transition:none}}
-</style>
-</head>
-<body>
-<nav><div class="wrap">
-<b>Team 8 radio guide</b>
-<a href="#how">The radio</a><a href="#milestones">Milestones</a><a href="#team">Team</a>
-</div></nav>
-
-<header class="hero"><div class="wrap">
-<h1>A radio, <em>one block</em> at a time</h1>
-<p class="lead">Team 8 is building a medium-wave AM radio from a coil, a capacitor and a diode. Each milestone below documents what we predicted, built, measured, and what went wrong.</p>
-<div class="scope">
-<canvas id="cv" role="img" aria-label="An amplitude-modulated radio wave and its envelope, which is the sound"></canvas>
-<div class="key"><span><i style="color:var(--mute);opacity:.6"></i>An AM station: a fast carrier, its height varying with the sound</span><span><i style="color:var(--acc);border-top-width:3px"></i>The envelope, which a detector recovers as sound</span></div>
-</div>
-</div></header>
-
+<link rel="stylesheet" href="assets/style.css"><style>
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px;align-items:center;padding-top:64px}
+.top img,.group{width:100%;border-radius:14px}
+.btn{display:inline-block;background:var(--acc);color:var(--bg);padding:11px 22px;border-radius:99px;text-decoration:none;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:24px}
+.ms{color:inherit;text-decoration:none}.ms img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.ms h3{margin-top:12px}.ms:hover h3{color:var(--acc)}
+.team figure{width:160px}.team img{width:160px;height:160px;border-radius:50%;object-fit:cover;cursor:default}
+</style></head><body>
+<nav><div class="wrap"><b>Team 8 radio guide</b><a href="#milestones">The build</a><a href="#team">Team</a></div></nav>
 <main class="wrap">
-<section id="how">
-<h2>The radio we are building</h2>
-<p class="sub">Every AM receiver does the same job in a few steps. Highlighted blocks are already built and documented.</p>
-<div class="chain">
-<div class="blk later"><span>Waves from the air</span><small>the antenna</small></div><span class="arr">→</span>
-<a class="blk act" href="m1.html"><b>M1</b><span>Tuned circuit</span><small>picks one station</small></a><span class="arr">→</span>
-<a class="blk act" href="m2.html"><b>M2</b><span>RF amplifier</span><small>boosts the station</small></a><span class="arr">→</span>
-<a class="blk act" href="m1.html"><b>M1 and M2</b><span>Detector</span><small>recovers the sound</small></a>
-<div class="blk later"><span>Gain, then sound</span><small>later milestone</small></div>
-</div>
-</section>
-
-<section id="milestones">
-<h2>Milestones</h2>
-<p class="sub">Open a milestone for its prediction, build, measurements and challenges.</p>
-<div class="cards">
-<a class="card" href="m1.html">
-<div class="top"><span class="id">M1</span><span class="chip">Published</span></div>
-<h3>The tuner and the detector</h3>
-<p>A 75-turn coil and a variable capacitor tune the radio band. A diode, a resistor and a capacitor follow the signal’s peaks.</p>
-<dl><dt>Tuning range</dt><dd id="m1r">—</dd><dt>Quality factor Q</dt><dd id="m1q">—</dd></dl>
-<span class="go">Read M1 →</span>
-</a>
-<a class="card" href="m2.html">
-<div class="top"><span class="id">M2</span><span class="chip">Published</span></div>
-<h3>The RF amplifier</h3>
-<p>Two transistor stages amplify the station before a second detector, so a signal of a fraction of a millivolt becomes usable.</p>
-<dl><dt>Gain at 1 MHz</dt><dd id="m2g">—</dd><dt>Loop distance, 20 mV rise</dt><dd id="m2d">—</dd></dl>
-<span class="go">Read M2 →</span>
-</a>
-</div>
-</section>
-
-<section id="team">
-<h2>Team 8</h2>
-<div class="team">
-<figure><div class="ph">I<img src="images/team/team-ibrahim.jpg" alt="Ibrahim Abdelqader Mabrouk" onerror="this.remove()"></div><figcaption>Ibrahim Abdelqader Mabrouk</figcaption></figure>
-<figure><div class="ph">A<img src="images/team/team-ahmed.jpg" alt="Ahmed Mahmoud Adel" onerror="this.remove()"></div><figcaption>Ahmed Mahmoud Adel</figcaption></figure>
-</div>
-</section>
-</main>
-
-<footer><div class="wrap">ELEG103 Analog and Digital Electronics, Fall 2026. Team 8 radio guide.</div></footer>
-
-<script src="data/m1.js"></script>
-<script src="data/m2.js"></script>
+<header class="top"><div><h1>We built a radio, starting from a coil of wire</h1><p class="sub">No radio module. A medium-wave AM receiver we wind, solder and measure ourselves.</p><a class="btn" href="#milestones">See how we built it</a></div>
+<video controls playsinline preload="metadata" poster="media/m3/05-full-radio.jpg" src="media/m4/hock.mp4" aria-label="Our radio playing"></video></header>
+<section id="milestones"><h2>From airwaves to sound</h2><p class="sub">Coil, then RF amplifier, then detector, then audio amplifier, then speaker.</p><div class="grid"><a class="ms" href="pages/m1.html"><img src="media/m1/06-main-coil.jpg" alt="" loading="lazy"><h3>M1: Tune</h3><p>A hand-wound coil picks one station.</p></a><a class="ms" href="pages/m2.html"><img src="media/m2/02-board-closeup.jpg" alt="" loading="lazy"><h3>M2: Amplify</h3><p>Two transistors make a weak signal usable.</p></a><a class="ms" href="pages/m3.html"><img src="media/m3/01-audio-board.jpg" alt="" loading="lazy"><h3>M3: Speak</h3><p>An LM386 drives the speaker.</p></a></div><p class="sub">M4 is coming next.</p></section>
+<section id="team"><h2>Team 8</h2><img class="group" src="media/team/All_team.jpg" alt="The whole of Team 8"><div class="team"><figure data-in=""><img src="media/team/team-ibrahim.jpg" alt="" onerror="this.style.visibility='hidden'"><figcaption>Ibrahim Abdelqader Mabrouk</figcaption></figure><figure data-in=""><img src="media/team/team-ahmed.jpg" alt="" onerror="this.style.visibility='hidden'"><figcaption>Ahmed Mahmoud Adel</figcaption></figure><figure data-in=""><img src="media/team/team-abdelqader.jpg" alt="" onerror="this.style.visibility='hidden'"><figcaption>Ahmed Abdelqader</figcaption></figure><figure data-in="https://www.linkedin.com/"><img src="media/team/team-omar.jpg" alt="" onerror="this.style.visibility='hidden'"><figcaption>Omar Amein</figcaption></figure></div></section>
+</main><footer><div class="wrap">ELEG103 Analog and Digital Electronics, Fall 2026.</div></footer>
 <script>
-const $=id=>document.getElementById(id),D=window.DATA||{},t5=D.table5||[];
-if(t5[0]&&t5[1])$('m1r').textContent=t5[0]+' kHz to '+(t5[1]/1e3).toFixed(2)+' MHz';
-if(t5[5])$('m1q').textContent='≈ '+Math.round(t5[5]);
-const M2=window.DATA_M2||{},g5=(M2.table5||{}).meas,t7=(M2.table7||[])[0];
-if(g5&&g5[1])$('m2g').textContent='≈ '+g5[1];
-if(t7&&t7[1])$('m2d').textContent=t7[1]+' cm';
-const cv=$('cv'),x=cv.getContext('2d'),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let t=0;
-function draw(){
- const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
- if(cv.width!==w*r||cv.height!==h*r){cv.width=w*r;cv.height=h*r}
- x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);
- const m=h/2,A=h*.4,env=u=>.5+.32*Math.sin(2*Math.PI*(1.4*u-t*.05))+.18*Math.sin(2*Math.PI*(3.1*u-t*.09));
- x.strokeStyle=css('--line');x.lineWidth=1;x.beginPath();x.moveTo(0,m);x.lineTo(w,m);x.stroke();
- x.strokeStyle=css('--mute');x.globalAlpha=.55;x.lineWidth=1;x.beginPath();
- for(let i=0;i<=w;i++){const u=i/w,y=m-env(u)*A*Math.sin(2*Math.PI*(46*u-t*1.4));i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
- x.globalAlpha=1;x.strokeStyle=css('--acc');x.lineWidth=2.6;x.lineJoin='round';x.beginPath();
- for(let i=0;i<=w;i+=2){const y=m-env(i/w)*A;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
-}
-function loop(){t+=.016;draw();requestAnimationFrame(loop)}
-draw();if(!calm)requestAnimationFrame(loop);else addEventListener('resize',draw);
-</script>
-</body>
-</html>
+// Put each LinkedIn link in that member's data-in="" above.
+document.querySelectorAll('[data-in]').forEach(f=>{const c=f.querySelector('figcaption'),n=c.textContent;f.querySelector('img').alt=n;if(f.dataset.in)c.innerHTML=`<a href="${f.dataset.in}" target="_blank" rel="noopener">${n}</a>`});
+</script></body></html>
